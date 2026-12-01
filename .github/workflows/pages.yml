@@ -31,20 +31,37 @@ jobs:
           set -euo pipefail
           mkdir -p public
           cat \
-            .deploy/site-bundle-01.b64 \
+            .deploy/v101-01-a.b64 \
+            .deploy/v101-01-b.b64 \
+            .deploy/v101-01-c.b64 \
             .deploy/site-bundle-02.b64 \
             .deploy/payload-03a.b64 \
             .deploy/payload-03b.b64 \
-            .deploy/payload-04a.b64 \
-            .deploy/payload-04b.b64 \
-            .deploy/payload-05.b64 \
+            .deploy/v101-p5-01.b64 \
+            .deploy/v101-p5-02.b64 \
+            .deploy/v101-p5-03.b64 \
+            .deploy/v101-p5-04.b64 \
+            .deploy/v101-p5-05.b64 \
+            .deploy/v101-p5-06.b64 \
+            .deploy/v101-p6-01.b64 \
+            .deploy/v101-p6-02.b64 \
+            .deploy/v101-p6-03.b64 \
+            .deploy/v101-p6-04.b64 \
+            .deploy/v101-p6-05.b64 \
+            .deploy/v101-p6-06.b64 \
+            .deploy/v101-p7-01.b64 \
+            .deploy/v101-p7-02.b64 \
+            .deploy/v101-p7-03.b64 \
+            .deploy/v101-p7-04.b64 \
             > /tmp/meeting-notes-site.zip.b64
           base64 --decode /tmp/meeting-notes-site.zip.b64 > /tmp/meeting-notes-site.zip
+          echo "af56fd07812cf7fb8ea8abe9dcc437b7b1cb24db807a189cc4bb9d2a0dfe238e  /tmp/meeting-notes-site.zip" | sha256sum --check -
           unzip -t /tmp/meeting-notes-site.zip
           unzip -q /tmp/meeting-notes-site.zip -d public
           test -s public/index.html
           test -s public/app.js
           test -s public/transcriber.worker.js
+          grep -q "v1.0.1" public/index.html
           echo "Static app files reconstructed:"
           find public -maxdepth 2 -type f -print | sort
 
