@@ -21,23 +21,28 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
 
-      - name: Rebuild and validate v1.2.2 website package
+      - name: Rebuild and validate v1.2.3 website package
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p public
-          cat .deploy/v1.2.2/part-*.b64 > /tmp/v122.zip.b64
-          base64 --decode /tmp/v122.zip.b64 > /tmp/v122.zip
-          echo "774a305592ef2c66af705eab2c159aebd3f8050313e41201206a6c5b7df00f90  /tmp/v122.zip" | sha256sum --check -
-          unzip -t /tmp/v122.zip
-          unzip -q /tmp/v122.zip -d public
+          cat .deploy/v1.2.3/part-*.b64 > /tmp/v123.zip.b64
+          base64 --decode /tmp/v123.zip.b64 > /tmp/v123.zip
+          echo "983006d318263a5f4a70ad32ccad877eb11101a49aff113e35ba70072dbe3417  /tmp/v123.zip" | sha256sum --check -
+          unzip -t /tmp/v123.zip
+          unzip -q /tmp/v123.zip -d public
           test -s public/index.html
           test -s public/app.js
+          test -s public/ai.js
+          test -s public/summarizer.worker.js
           test -s public/recorder-utils.js
           test -s public/transcriber.worker.js
           test -s public/styles.css
-          grep -q "v1.2.2" public/index.html
-          grep -q "meeting-notes-shell-v7" public/sw.js
+          grep -q "v1.2.3" public/index.html
+          grep -q "meeting-notes-shell-v8" public/sw.js
+          grep -q "WebGPUFallbackRequired" public/summarizer.worker.js
+          grep -q "device: 'wasm'" public/summarizer.worker.js
+          grep -q "Recovering · CPU" public/ai.js
           echo "Published website files:"
           find public -maxdepth 2 -type f -print | sort
 
