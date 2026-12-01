@@ -21,23 +21,21 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
 
-      - name: Rebuild and validate v1.1.0 website package
+      - name: Rebuild and validate v1.2.0 website package
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p public /tmp/v110-source
-          cat .deploy/v1.1.0/part-*.b64 > /tmp/v110.zip.b64
-          base64 --decode /tmp/v110.zip.b64 > /tmp/v110.zip
-          echo "cd725d3716e2c3d4d9d357e870d7438fcc93473cd1d1c8f89719369cc08f9388  /tmp/v110.zip" | sha256sum --check -
-          unzip -t /tmp/v110.zip
-          unzip -q /tmp/v110.zip -d /tmp/v110-source
-          test -s /tmp/v110-source/AI_Meeting_Notes_Taker_Web/site/index.html
-          test -s /tmp/v110-source/AI_Meeting_Notes_Taker_Web/site/app.js
-          test -s /tmp/v110-source/AI_Meeting_Notes_Taker_Web/site/ai.js
-          test -s /tmp/v110-source/AI_Meeting_Notes_Taker_Web/site/summarizer.worker.js
-          cp -a /tmp/v110-source/AI_Meeting_Notes_Taker_Web/site/. public/
+          mkdir -p public
+          cat .deploy/v1.2.0/part-*.b64 > /tmp/v120.zip.b64
+          base64 --decode /tmp/v120.zip.b64 > /tmp/v120.zip
+          echo "da168dcdc219bb0f7961edfbb2e4f2d9d08991a70f488397150e931404fd72de  /tmp/v120.zip" | sha256sum --check -
+          unzip -t /tmp/v120.zip
+          unzip -q /tmp/v120.zip -d public
           test -s public/index.html
-          grep -q "Version 1.1.0" public/index.html
+          test -s public/app.js
+          test -s public/recorder-utils.js
+          test -s public/transcriber.worker.js
+          grep -q "Version 1.2.0" public/index.html
           echo "Published website files:"
           find public -maxdepth 2 -type f -print | sort
 
