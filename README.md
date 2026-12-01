@@ -3,7 +3,7 @@
 A free, browser-based meeting recorder, transcription workspace, and local AI summarizer.
 
 ## Current release
-- **Version:** 1.2.0
+- **Version:** 1.2.1
 - **Live application:** https://stlkarl.github.io/AI-Meeting-Notes-Taker/
 
 ## Features
@@ -11,6 +11,7 @@ A free, browser-based meeting recorder, transcription workspace, and local AI su
 - Separate live input meters for microphone and meeting audio
 - Safer start/stop lifecycle, synchronized recording segments, and source-loss recovery
 - Incremental browser-local recording persistence
+- Minimalist charcoal interface with restrained teal accents and native tooltips on selected controls
 - Local multilingual Whisper transcription
 - Local Qwen3 0.6B meeting summaries through Transformers.js
 - WebGPU acceleration where supported, with a WASM fallback
@@ -23,13 +24,13 @@ A free, browser-based meeting recorder, transcription workspace, and local AI su
 Extract the application ZIP and serve the website contents using a local HTTP server. For example:
 
 ```bash
-python -m http.server 8000
+python -m http.server 8000 --directory site
 ```
 
 Then open `http://localhost:8000` in Chrome or Edge.
 
 ## Deployment
-The current Pages release package is stored as base64 segments under `.deploy/v1.2.0/`. The workflow at `.github/workflows/pages.yml` reconstructs and SHA-256 validates the website ZIP, checks required recorder files and the version, and deploys the contents to GitHub Pages. Pushes to `main` trigger deployment.
+The current Pages website package is stored as base64 segments under `.deploy/v1.2.1/`. The workflow at `.github/workflows/pages.yml` reconstructs and SHA-256 validates the website ZIP, checks required recorder files, version marker and service-worker cache version, and deploys the contents to GitHub Pages. Pushes to `main` trigger deployment.
 
 ## Important notes
 - The application is a browser companion, not a meeting bot. It does not join meetings as a participant.
