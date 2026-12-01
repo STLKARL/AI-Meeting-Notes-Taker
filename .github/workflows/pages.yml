@@ -1,0 +1,61 @@
+name: Deploy AI Meeting Notes Taker to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Rebuild and validate static website bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p public
+          cat \
+            .deploy/site-bundle-01.b64 \
+            .deploy/site-bundle-02.b64 \
+            .deploy/payload-03a.b64 \
+            .deploy/payload-03b.b64 \
+            .deploy/payload-04a.b64 \
+            .deploy/payload-04b.b64 \
+            .deploy/payload-05.b64 \
+            > /tmp/meeting-notes-site.zip.b64
+          base64 --decode /tmp/meeting-notes-site.zip.b64 > /tmp/meeting-notes-site.zip
+          unzip -t /tmp/meeting-notes-site.zip
+          unzip -q /tmp/meeting-notes-site.zip -d public
+          test -s public/index.html
+          test -s public/app.js
+          test -s public/transcriber.worker.js
+          echo "Static app files reconstructed:"
+          find public -maxdepth 2 -type f -print | sort
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
