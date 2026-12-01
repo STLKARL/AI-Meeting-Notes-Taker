@@ -12,16 +12,16 @@ A static, browser-based meeting recorder and transcription workspace. The websit
 - Browser-local data storage; no app backend or paid API
 
 ## Run locally
-Serve the `site/` directory with any static HTTP server. For example:
+Extract the application ZIP and serve its contents with any static HTTP server. For example, from the extracted folder:
 
 ```bash
-python -m http.server 8000 --directory site
+python -m http.server 8000
 ```
 
 Then open `http://localhost:8000` in Chrome or Edge.
 
 ## Deployment
-GitHub Pages is configured through `.github/workflows/pages.yml`. Set repository Settings → Pages → Build and deployment → Source to **GitHub Actions**. Pushes to `main` deploy the `site/` directory.
+The repository stores the website source bundle in `.deploy/` payload segments. The workflow at `.github/workflows/pages.yml` reconstructs the bundle into a static `public/` directory and deploys it to GitHub Pages. Set repository Settings → Pages → Build and deployment → Source to **GitHub Actions**. Pushes to `main` trigger deployment.
 
 ## Important limitations
 - This is a browser companion, not a meeting bot. It does not join meetings as a participant.
@@ -30,4 +30,4 @@ GitHub Pages is configured through `.github/workflows/pages.yml`. Set repository
 - ChatGPT summarization is manual: copy the prepared transcript prompt into ChatGPT Free and paste the result back. No API is used.
 - Recordings and transcripts stay in the current browser profile's IndexedDB. Export important records and obtain participant consent before recording.
 
-See `docs/TEST-REPORT.md` for checks and remaining browser/device validation.
+See `docs/TEST-REPORT.md` in the downloadable source package for checks and remaining browser/device validation.
