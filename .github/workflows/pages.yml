@@ -25,44 +25,24 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
 
-      - name: Rebuild and validate static website bundle
+      - name: Rebuild and validate v1.1.0 website package
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p public
-          cat \
-            .deploy/v101-01-a.b64 \
-            .deploy/v101-01-b.b64 \
-            .deploy/v101-01-c.b64 \
-            .deploy/site-bundle-02.b64 \
-            .deploy/payload-03a.b64 \
-            .deploy/payload-03b.b64 \
-            .deploy/v101-p5-01.b64 \
-            .deploy/v101-p5-02.b64 \
-            .deploy/v101-p5-03.b64 \
-            .deploy/v101-p5-04.b64 \
-            .deploy/v101-p5-05.b64 \
-            .deploy/v101-p5-06.b64 \
-            .deploy/v101-p6-01.b64 \
-            .deploy/v101-p6-02.b64 \
-            .deploy/v101-p6-03.b64 \
-            .deploy/v101-p6-04.b64 \
-            .deploy/v101-p6-05.b64 \
-            .deploy/v101-p6-06.b64 \
-            .deploy/v101-p7-01.b64 \
-            .deploy/v101-p7-02.b64 \
-            .deploy/v101-p7-03.b64 \
-            .deploy/v101-p7-04.b64 \
-            > /tmp/meeting-notes-site.zip.b64
-          base64 --decode /tmp/meeting-notes-site.zip.b64 > /tmp/meeting-notes-site.zip
-          echo "af56fd07812cf7fb8ea8abe9dcc437b7b1cb24db807a189cc4bb9d2a0dfe238e  /tmp/meeting-notes-site.zip" | sha256sum --check -
-          unzip -t /tmp/meeting-notes-site.zip
-          unzip -q /tmp/meeting-notes-site.zip -d public
+          mkdir -p public /tmp/v110-source
+          cat .deploy/v1.1.0/part-*.b64 > /tmp/v110.zip.b64
+          base64 --decode /tmp/v110.zip.b64 > /tmp/v110.zip
+          echo "cd725d3716e2c3d4d9d357e870d7438fcc93473cd1d1c8f89719369cc08f9388  /tmp/v110.zip" | sha256sum --check -
+          unzip -t /tmp/v110.zip
+          unzip -q /tmp/v110.zip -d /tmp/v110-source
+          test -s /tmp/v110-source/AI_Meeting_Notes_Taker_Web/site/index.html
+          test -s /tmp/v110-source/AI_Meeting_Notes_Taker_Web/site/app.js
+          test -s /tmp/v110-source/AI_Meeting_Notes_Taker_Web/site/ai.js
+          test -s /tmp/v110-source/AI_Meeting_Notes_Taker_Web/site/summarizer.worker.js
+          cp -a /tmp/v110-source/AI_Meeting_Notes_Taker_Web/site/. public/
           test -s public/index.html
-          test -s public/app.js
-          test -s public/transcriber.worker.js
-          grep -q "Version 1.0.1" public/index.html
-          echo "Static app files reconstructed:"
+          grep -q "Version 1.1.0" public/index.html
+          echo "Published website files:"
           find public -maxdepth 2 -type f -print | sort
 
       - name: Configure GitHub Pages
